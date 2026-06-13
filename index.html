@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loading Video...</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #0b0c10;
+            color: #ffffff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Background blur effect resembling the original video */
+        .bg-blur {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.9)), url('https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?w=500') center/cover;
+            filter: blur(20px);
+            transform: scale(1.1);
+            z-index: 1;
+        }
+
+        /* Main Container */
+        .loading-container {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            padding: 30px;
+            max-width: 450px;
+            width: 90%;
+            background: rgba(22, 26, 35, 0.8);
+            border-radius: 16px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        }
+
+        /* Video Title */
+        .video-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: #eceff1;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        /* Loading Spinner Animation */
+        .spinner {
+            width: 60px;
+            height: 60px;
+            border: 5px solid rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            border-top-color: #ff0000; /* YouTube-styled red player color */
+            margin: 0 auto 25px auto;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Status Text */
+        .status-text {
+            font-size: 0.95rem;
+            color: #b0bec5;
+            margin-bottom: 10px;
+            font-weight: 500;
+        }
+
+        /* Progress Bar */
+        .progress-bar-container {
+            width: 100%;
+            height: 6px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            width: 0%;
+            height: 100%;
+            background-color: #ff0000;
+            transition: width 0.4s ease;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-blur"></div>
+
+    <div class="loading-container">
+        <!-- Replace this with your custom video title -->
+        <div class="video-title">Playing: [FULL VIDEO] Latest Viral Leaked Footage HD</div>
+        
+        <div class="spinner"></div>
+        
+        <!-- Status text updated via JS -->
+        <div class="status-text" id="status">Connecting to video server...</div>
+        
+        <div class="progress-bar-container">
+            <div class="progress-bar" id="progress"></div>
+        </div>
+    </div>
+
+    <script>
+        // --- CONFIGURATION ---
+        // Replace with your Ad link or destination URL
+        const AD_URL = "https://sitesblog268-hub.github.io/plyn01453"; 
+        
+        // Loading time in milliseconds (5000ms = 5 seconds)
+        const LOADING_TIME = 5000; 
+        // ---------------------
+
+        const statusTarget = document.getElementById('status');
+        const progressTarget = document.getElementById('progress');
+
+        // Simulated steps to make it look like an authentic video player loading
+        const statusSequence = [
+            { percentage: 0, text: "Connecting to video server..." },
+            { percentage: 25, text: "Resolving video quality (1080p)..." },
+            { percentage: 50, text: "Establishing secure streaming buffer..." },
+            { percentage: 75, text: "Initializing video player components..." },
+            { percentage: 95, text: "Ready! Redirecting to player..." }
+        ];
+
+        let currentProgress = 0;
+        const timeInterval = LOADING_TIME / 100;
+
+        const loadingScheduler = setInterval(() => {
+            currentProgress++;
+            
+            // Update Progress Bar width
+            progressTarget.style.width = currentProgress + "%";
+
+            // Update Status Text based on current percentage
+            statusSequence.forEach(item => {
+                if (currentProgress >= item.percentage) {
+                    statusTarget.innerText = item.text;
+                }
+            });
+
+            // Once it reaches 100%, trigger the redirect
+            if (currentProgress >= 100) {
+                clearInterval(loadingScheduler);
+                window.location.href = AD_URL;
+            }
+        }, timeInterval);
+    </script>
+</body>
+</html>
